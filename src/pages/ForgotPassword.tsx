@@ -3,7 +3,7 @@ import { GraduationCap, AtSign, ArrowRight, ArrowLeft, HelpCircle, CheckCircle, 
 
 export default function ForgotPassword({ navigate }: { navigate: (path: string) => void }) {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
-    const [email, setEmail] = useState('');
+    const [email, setEmail] = useState('admin@school.edu.gh');
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();

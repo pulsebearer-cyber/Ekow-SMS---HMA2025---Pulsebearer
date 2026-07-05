@@ -172,7 +172,7 @@ export default function AdminSubjectForm({ navigate }: { navigate: (path: string
                                     <div>
                                         <label className="block text-sm font-bold text-gray-700 mb-1.5">Subject Type</label>
                                         <div className="relative">
-                                            <select 
+                                            <select required 
                                                 value={formData.type}
                                                 onChange={(e) => setFormData({...formData, type: e.target.value})}
                                                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] appearance-none cursor-pointer bg-white"

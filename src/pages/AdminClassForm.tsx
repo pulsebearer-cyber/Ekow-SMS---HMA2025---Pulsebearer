@@ -142,7 +142,7 @@ export default function AdminClassForm({ navigate }: { navigate: (path: string) 
                                     <div>
                                         <label className="block text-sm font-bold text-gray-700 mb-1.5">Grade Level</label>
                                         <div className="relative">
-                                            <select 
+                                            <select required 
                                                 value={formData.gradeLevel}
                                                 onChange={(e) => setFormData({...formData, gradeLevel: e.target.value})}
                                                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] appearance-none cursor-pointer bg-white"
@@ -163,7 +163,7 @@ export default function AdminClassForm({ navigate }: { navigate: (path: string) 
                                     <div>
                                         <label className="block text-sm font-bold text-gray-700 mb-1.5">Academic Year</label>
                                         <div className="relative">
-                                            <select 
+                                            <select required 
                                                 value={formData.academicYear}
                                                 onChange={(e) => setFormData({...formData, academicYear: e.target.value})}
                                                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] appearance-none cursor-pointer bg-white"
@@ -181,7 +181,7 @@ export default function AdminClassForm({ navigate }: { navigate: (path: string) 
                                     <div>
                                         <label className="block text-sm font-bold text-gray-700 mb-1.5">Term</label>
                                         <div className="relative">
-                                            <select 
+                                            <select required 
                                                 value={formData.term}
                                                 onChange={(e) => setFormData({...formData, term: e.target.value})}
                                                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] appearance-none cursor-pointer bg-white"

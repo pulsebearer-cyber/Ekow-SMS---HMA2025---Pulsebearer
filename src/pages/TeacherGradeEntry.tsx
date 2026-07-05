@@ -119,7 +119,8 @@ export default function TeacherGradeEntry({ navigate }: { navigate: (path: strin
                 </header>
 
                 {/* Dashboard Content */}
-                <main className="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full space-y-6">
+                <main className="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full">
+                    <form onSubmit={(e) => { e.preventDefault(); navigate('teacher_grade_history'); }} className="space-y-6">
                     {/* Header Info */}
                     <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
                         <div className="flex items-center gap-2 mb-4">
@@ -134,11 +135,11 @@ export default function TeacherGradeEntry({ navigate }: { navigate: (path: strin
                                     type="text" 
                                     placeholder="e.g., Mid-Term Examination" 
                                     className="w-full border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                />
+                                 defaultValue=", Mid-Term Examination" />
                             </div>
                             <div>
                                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Academic Term</label>
-                                <select className="w-full border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] bg-white transition-colors cursor-pointer">
+                                <select required className="w-full border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] bg-white transition-colors cursor-pointer">
                                     <option value="term1">Term 1 (Sep - Dec)</option>
                                     <option value="term2">Term 2 (Jan - Apr)</option>
                                     <option value="term3">Term 3 (May - Jul)</option>
@@ -182,7 +183,7 @@ export default function TeacherGradeEntry({ navigate }: { navigate: (path: strin
                                             </td>
                                             <td className="py-3 px-5">
                                                 <input 
-                                                    type="number" 
+                                                    type="number" required 
                                                     min="0" 
                                                     max="100"
                                                     placeholder="0"
@@ -218,12 +219,14 @@ export default function TeacherGradeEntry({ navigate }: { navigate: (path: strin
                         <button onClick={() => navigate('teacher_grades_entry')} className="px-6 py-2.5 bg-white border border-gray-200 text-gray-600 font-bold rounded-lg hover:bg-gray-50 transition-colors w-full sm:w-auto">
                             Save as Draft
                         </button>
-                        <button onClick={() => navigate('empty_state')} className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
+                        <button type="submit" className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
                             <Save className="w-4 h-4" />
                             Submit Grades
                         </button>
                     </div>
 
+                
+                    </form>
                 </main>
             </div>
             

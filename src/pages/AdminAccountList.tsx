@@ -133,7 +133,7 @@ export default function AdminAccountList({ navigate }: { navigate: (path: string
                             <input
                                 type="text"
                                 className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] sm:text-sm font-semibold transition-colors"
-                                placeholder="Search administrators by name, email, or phone..."
+                                defaultValue="Kofi" placeholder="Search administrators by name, email, or phone..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />

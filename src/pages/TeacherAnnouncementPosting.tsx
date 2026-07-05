@@ -99,7 +99,7 @@ export default function TeacherAnnouncementPosting({ navigate }: { navigate: (pa
 
                 {/* Dashboard Content */}
                 <main className="flex-1 p-4 md:p-8 max-w-3xl mx-auto w-full space-y-6">
-                    <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8">
+                    <form onSubmit={(e) => { e.preventDefault(); navigate('teacher_dashboard'); }} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8">
                         <h3 className="text-xl font-bold text-[#1F3864] mb-6 flex items-center gap-2">
                             <MessageSquare className="w-5 h-5 text-gray-400" />
                             Create New Announcement
@@ -112,7 +112,7 @@ export default function TeacherAnnouncementPosting({ navigate }: { navigate: (pa
                                     <Users2 className="w-4 h-4 text-gray-400" />
                                     Target Audience
                                 </label>
-                                <select 
+                                <select required 
                                     value={selectedClass}
                                     onChange={(e) => setSelectedClass(e.target.value)}
                                     className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] bg-white transition-colors cursor-pointer"
@@ -128,20 +128,20 @@ export default function TeacherAnnouncementPosting({ navigate }: { navigate: (pa
                             <div>
                                 <label className="block text-sm font-bold text-[#1F3864] mb-2">Announcement Title</label>
                                 <input 
-                                    type="text" 
+                                    type="text" required 
                                     placeholder="e.g., Upcoming Excursion to the Museum" 
                                     className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                />
+                                 defaultValue=", Upcoming Excursion to the Museum" />
                             </div>
 
                             {/* Message Body */}
                             <div>
                                 <label className="block text-sm font-bold text-[#1F3864] mb-2">Message Body</label>
-                                <textarea 
+                                <textarea required 
                                     rows={6}
                                     placeholder="Type your message here..."
                                     className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] text-gray-700 transition-colors resize-y"
-                                ></textarea>
+                                 defaultValue="This is a detailed sample description or note for demonstration purposes."></textarea>
                             </div>
 
                             {/* File Attachment */}
@@ -166,12 +166,12 @@ export default function TeacherAnnouncementPosting({ navigate }: { navigate: (pa
                             >
                                 Cancel
                             </button>
-                            <button onClick={() => navigate('empty_state')} className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
+                            <button type="submit" className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
                                 <Send className="w-4 h-4" />
                                 Post Announcement
                             </button>
                         </div>
-                    </div>
+                    </form>
                 </main>
             </div>
             

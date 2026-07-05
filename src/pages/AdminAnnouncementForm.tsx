@@ -154,7 +154,7 @@ export default function AdminAnnouncementForm({ navigate }: { navigate: (path: s
 
                                         <div className="space-y-2 md:col-span-2">
                                             <label className="block text-sm font-bold text-[#1F3864]">Target Audience (Scope)</label>
-                                            <select 
+                                            <select required 
                                                 value={scope}
                                                 onChange={(e) => setScope(e.target.value)}
                                                 className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] transition-colors appearance-none bg-white"

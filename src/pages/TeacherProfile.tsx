@@ -186,7 +186,7 @@ export default function TeacherProfile({ navigate }: { navigate: (path: string) 
                                         type="password" 
                                         placeholder="••••••••" 
                                         className="border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864]" 
-                                    />
+                                     defaultValue="••••••••" />
                                 </div>
                                 <div className="flex flex-col gap-1.5">
                                     <label className="text-xs font-bold text-gray-500 uppercase">New Password</label>
@@ -194,7 +194,7 @@ export default function TeacherProfile({ navigate }: { navigate: (path: string) 
                                         type="password" 
                                         placeholder="••••••••" 
                                         className="border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864]" 
-                                    />
+                                     defaultValue="••••••••" />
                                 </div>
                                 <div className="flex flex-col gap-1.5">
                                     <label className="text-xs font-bold text-gray-500 uppercase">Confirm New Password</label>
@@ -202,7 +202,7 @@ export default function TeacherProfile({ navigate }: { navigate: (path: string) 
                                         type="password" 
                                         placeholder="••••••••" 
                                         className="border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864]" 
-                                    />
+                                     defaultValue="••••••••" />
                                 </div>
                             </div>
                             

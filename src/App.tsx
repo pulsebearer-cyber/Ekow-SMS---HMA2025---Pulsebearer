@@ -205,5 +205,5 @@ export default function App() {
         }
     };
 
-    return <MockDataProvider>{renderRoute()}</MockDataProvider>;
+    return <MockDataProvider>{renderRoute()}<button onClick={() => navigate('sitemap')} className="fixed bottom-4 right-4 bg-[#1F3864] text-white p-3 rounded-full shadow-lg z-50 hover:bg-[#162a4d] transition-colors group flex items-center justify-center" aria-label="Sitemap"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span className="absolute right-full mr-2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">View Sitemap</span></button></MockDataProvider>;
 }

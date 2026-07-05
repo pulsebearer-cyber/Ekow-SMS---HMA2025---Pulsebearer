@@ -3,7 +3,7 @@ import { useMockData } from '../store/MockDataContext';
 import { 
     LayoutDashboard, Users, GraduationCap, Building2, CalendarCheck, 
     Bell, LogOut, Menu, FileX, MessageSquare, Settings,
-    Search, Plus, Filter, MoreVertical, CheckCircle, XCircle
+    Search, Plus, Filter, MoreVertical, CheckCircle, XCircle, FolderOpen
 } from 'lucide-react';
 
 export default function AdminStudentList({ navigate }: { navigate: (path: string) => void }) {
@@ -139,7 +139,7 @@ export default function AdminStudentList({ navigate }: { navigate: (path: string
                             <input
                                 type="text"
                                 className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] sm:text-sm font-semibold transition-colors"
-                                placeholder="Search by name, ID, or guardian..."
+                                defaultValue="Kofi" placeholder="Search by name, ID, or guardian..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
@@ -217,8 +217,12 @@ export default function AdminStudentList({ navigate }: { navigate: (path: string
                             </table>
                         </div>
                         {filteredStudents.length === 0 && (
-                            <div className="p-8 text-center text-gray-500 font-semibold">
-                                No students found matching your filters.
+                            <div className="p-12 text-center text-gray-500 flex flex-col items-center justify-center bg-white rounded-xl border-t border-gray-100 shadow-sm">
+                                <div className="w-16 h-16 bg-[#DCE6F1] rounded-full flex items-center justify-center mb-4 text-[#1F3864]">
+                                    <FolderOpen className="w-8 h-8" />
+                                </div>
+                                <h2 className="text-xl font-bold text-gray-900 mb-2">No students found</h2>
+                                <p className="text-gray-500 mb-6">There are currently no students matching your filters.</p>
                             </div>
                         )}
                         <div className="p-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-sm text-gray-500 font-semibold">

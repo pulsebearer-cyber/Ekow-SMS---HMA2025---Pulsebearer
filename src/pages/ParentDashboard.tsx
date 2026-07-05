@@ -8,6 +8,12 @@ import {
 export default function ParentDashboard({ navigate }: { navigate: (path: string) => void }) {
     const [selectedChild, setSelectedChild] = useState(0);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+    
+    React.useEffect(() => {
+        const timer = setTimeout(() => setIsLoading(false), 1000);
+        return () => clearTimeout(timer);
+    }, []);
     
     const children = [
         { id: 1, name: 'Kwame Mensah', grade: 'Grade 4 Gold', school: 'Ghana Academy' },
@@ -112,7 +118,14 @@ export default function ParentDashboard({ navigate }: { navigate: (path: string)
 
                 {/* Dashboard Content */}
                 <main className="flex-1 p-4 md:p-8 max-w-6xl w-full mx-auto space-y-6">
-                    
+                    {isLoading ? (
+                        <div className="flex-1 flex flex-col items-center justify-center h-[60vh]">
+                            <div className="w-12 h-12 border-4 border-[#DCE6F1] border-t-[#1F3864] rounded-full animate-spin mb-4"></div>
+                            <h2 className="text-xl font-bold text-gray-900 mb-2">Loading Dashboard</h2>
+                            <p className="text-gray-500">Fetching your latest data...</p>
+                        </div>
+                    ) : (
+                        <>
                     {/* Child Switcher */}
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-2">
                         <h3 className="text-lg font-bold text-[#1F3864]">Overview</h3>
@@ -231,6 +244,8 @@ export default function ParentDashboard({ navigate }: { navigate: (path: string)
                         </div>
 
                     </div>
+                    </>
+                    )}
                 </main>
             </div>
             

@@ -174,7 +174,7 @@ export default function AdminHomeworkOversight({ navigate }: { navigate: (path: 
                                 </div>
                                 <input
                                     type="text"
-                                    placeholder="Search title or teacher..."
+                                    defaultValue="Kofi" placeholder="Search title or teacher..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     className="block w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-lg bg-white placeholder-gray-400 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] sm:text-sm font-semibold text-[#1F3864]"

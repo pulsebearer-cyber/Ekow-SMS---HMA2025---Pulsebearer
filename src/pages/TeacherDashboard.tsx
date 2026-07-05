@@ -7,6 +7,12 @@ import {
 
 export default function TeacherDashboard({ navigate }: { navigate: (path: string) => void }) {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+    
+    React.useEffect(() => {
+        const timer = setTimeout(() => setIsLoading(false), 1000);
+        return () => clearTimeout(timer);
+    }, []);
     
     const navItems = [
         { icon: LayoutDashboard, label: 'Dashboard', path: 'teacher_dashboard', active: true },
@@ -101,7 +107,14 @@ export default function TeacherDashboard({ navigate }: { navigate: (path: string
 
                 {/* Dashboard Content */}
                 <main className="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full space-y-8">
-                    
+                    {isLoading ? (
+                        <div className="flex-1 flex flex-col items-center justify-center h-[60vh]">
+                            <div className="w-12 h-12 border-4 border-[#DCE6F1] border-t-[#1F3864] rounded-full animate-spin mb-4"></div>
+                            <h2 className="text-xl font-bold text-gray-900 mb-2">Loading Dashboard</h2>
+                            <p className="text-gray-500">Fetching your latest data...</p>
+                        </div>
+                    ) : (
+                        <>
                     {/* Welcome Section */}
                     <div>
                         <h3 className="text-2xl font-bold text-[#1F3864]">Welcome back, Mr. Addo!</h3>
@@ -165,7 +178,8 @@ export default function TeacherDashboard({ navigate }: { navigate: (path: string
                             ))}
                         </div>
                     </div>
-
+                    </>
+                    )}
                 </main>
             </div>
             

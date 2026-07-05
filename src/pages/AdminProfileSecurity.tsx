@@ -172,7 +172,7 @@ export default function AdminProfileSecurity({ navigate }: AdminProfileSecurityP
                                         type="password" 
                                         placeholder="••••••••" 
                                         className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1F3864] focus:border-[#1F3864]" 
-                                    />
+                                     defaultValue="••••••••" />
                                 </div>
                                 <div className="max-w-md">
                                     <label className="block text-sm font-medium text-gray-700 mb-1">New Password</label>
@@ -180,7 +180,7 @@ export default function AdminProfileSecurity({ navigate }: AdminProfileSecurityP
                                         type="password" 
                                         placeholder="••••••••" 
                                         className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1F3864] focus:border-[#1F3864]" 
-                                    />
+                                     defaultValue="••••••••" />
                                 </div>
                                 <div className="max-w-md">
                                     <label className="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
@@ -188,7 +188,7 @@ export default function AdminProfileSecurity({ navigate }: AdminProfileSecurityP
                                         type="password" 
                                         placeholder="••••••••" 
                                         className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1F3864] focus:border-[#1F3864]" 
-                                    />
+                                     defaultValue="••••••••" />
                                 </div>
                                 <div className="pt-2">
                                     <button onClick={() => navigate('reset_password')} className="px-6 py-2.5 bg-[#1F3864] text-white rounded-lg font-medium hover:bg-[#152643] transition-colors">

@@ -119,7 +119,7 @@ export default function ErrorState({ navigate }: ErrorStateProps) {
                         </div>
                         <h2 className="text-xl font-bold text-gray-900 mb-2">Something went wrong</h2>
                         <p className="text-gray-500 mb-6">We couldn't load the information right now. Please check your connection and try again.</p>
-                        <button onClick={() => navigate('empty_state')} className="flex items-center gap-2 px-6 py-2.5 bg-[#1F3864] text-white rounded-lg font-medium hover:bg-[#152643] transition-colors">
+                        <button onClick={() => navigate('go_home')} className="flex items-center gap-2 px-6 py-2.5 bg-[#1F3864] text-white rounded-lg font-medium hover:bg-[#152643] transition-colors">
                             <RefreshCcw className="w-4 h-4" />
                             Try again
                         </button>

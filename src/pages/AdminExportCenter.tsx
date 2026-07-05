@@ -157,7 +157,7 @@ export default function AdminExportCenter({ navigate }: { navigate: (path: strin
                                 </div>
                                 <input
                                     type="text"
-                                    placeholder="Search reports..."
+                                    defaultValue="Kofi" placeholder="Search reports..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     className="block w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-lg bg-white placeholder-gray-400 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] sm:text-sm font-semibold text-[#1F3864]"
@@ -208,7 +208,7 @@ export default function AdminExportCenter({ navigate }: { navigate: (path: strin
                                                             className={`p-1.5 rounded-lg transition-colors ${
                                                                 report.status === 'Completed' ? 'text-gray-500 hover:text-[#1F3864] hover:bg-[#DCE6F1]' : 'text-gray-300 cursor-not-allowed'
                                                             }`}
-                                                            title="Download"
+                                                            title="Download" onClick={() => navigate('empty_state')}
                                                         >
                                                             <Download className="w-4 h-4" />
                                                         </button>

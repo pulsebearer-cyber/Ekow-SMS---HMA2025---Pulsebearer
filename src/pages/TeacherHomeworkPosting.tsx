@@ -99,14 +99,14 @@ export default function TeacherHomeworkPosting({ navigate }: { navigate: (path: 
 
                 {/* Dashboard Content */}
                 <main className="flex-1 p-4 md:p-8 max-w-3xl mx-auto w-full space-y-6">
-                    <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8">
+                    <form onSubmit={(e) => { e.preventDefault(); navigate('teacher_homework_list'); }} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8">
                         <h3 className="text-xl font-bold text-[#1F3864] mb-6">Create New Assignment</h3>
                         
                         <div className="space-y-6">
                             {/* Class Selector */}
                             <div>
                                 <label className="block text-sm font-bold text-[#1F3864] mb-2">Assign To Class</label>
-                                <select 
+                                <select required 
                                     value={selectedClass}
                                     onChange={(e) => setSelectedClass(e.target.value)}
                                     className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] bg-white transition-colors cursor-pointer"
@@ -121,20 +121,20 @@ export default function TeacherHomeworkPosting({ navigate }: { navigate: (path: 
                             <div>
                                 <label className="block text-sm font-bold text-[#1F3864] mb-2">Assignment Title</label>
                                 <input 
-                                    type="text" 
+                                    type="text" required 
                                     placeholder="e.g., Fractions Worksheet #3" 
                                     className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                />
+                                 defaultValue=", Fractions Worksheet #3" />
                             </div>
 
                             {/* Description */}
                             <div>
                                 <label className="block text-sm font-bold text-[#1F3864] mb-2">Description / Instructions</label>
-                                <textarea 
+                                <textarea required 
                                     rows={5}
                                     placeholder="Enter instructions for the students..."
                                     className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] text-gray-700 transition-colors resize-y"
-                                ></textarea>
+                                 defaultValue="This is a detailed sample description or note for demonstration purposes."></textarea>
                             </div>
 
                             {/* Due Date & Time */}
@@ -143,9 +143,9 @@ export default function TeacherHomeworkPosting({ navigate }: { navigate: (path: 
                                     <label className="block text-sm font-bold text-[#1F3864] mb-2">Due Date</label>
                                     <div className="relative">
                                         <input 
-                                            type="date" 
+                                            type="date" required 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 pl-10 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                        />
+                                         defaultValue="2024-01-01" />
                                         <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                     </div>
                                 </div>
@@ -153,9 +153,9 @@ export default function TeacherHomeworkPosting({ navigate }: { navigate: (path: 
                                     <label className="block text-sm font-bold text-[#1F3864] mb-2">Due Time</label>
                                     <div className="relative">
                                         <input 
-                                            type="time" 
+                                            type="time" required 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 pl-10 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                        />
+                                         defaultValue="Sample Data" />
                                         <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                     </div>
                                 </div>
@@ -183,12 +183,12 @@ export default function TeacherHomeworkPosting({ navigate }: { navigate: (path: 
                             >
                                 Cancel
                             </button>
-                            <button onClick={() => navigate('empty_state')} className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
+                            <button type="submit" className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
                                 <Send className="w-4 h-4" />
                                 Post Homework
                             </button>
                         </div>
-                    </div>
+                    </form>
                 </main>
             </div>
             

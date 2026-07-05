@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
     LayoutDashboard, Users, BookOpen, FileText, Bell, 
     LogOut, Menu, FileX, BookMarked, MessageSquare, User,
-    FileBadge, FileEdit, Info
+    FileBadge, FileEdit, Info, FolderOpen
 } from 'lucide-react';
 
 export default function NotificationsInbox({ navigate }: { navigate: (path: string) => void }) {
@@ -157,11 +157,20 @@ export default function NotificationsInbox({ navigate }: { navigate: (path: stri
                     </div>
 
                     <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                        <div className="divide-y divide-gray-100">
-                            {notifications.map((notification) => (
-                                <button
-                                    key={notification.id}
-                                    onClick={() => navigate(notification.link)}
+                        {notifications.length === 0 ? (
+                            <div className="p-12 text-center text-gray-500 flex flex-col items-center justify-center">
+                                <div className="w-16 h-16 bg-[#DCE6F1] rounded-full flex items-center justify-center mb-4 text-[#1F3864]">
+                                    <FolderOpen className="w-8 h-8" />
+                                </div>
+                                <h2 className="text-xl font-bold text-gray-900 mb-2">No notifications</h2>
+                                <p className="text-gray-500 mb-6">You're all caught up! Check back later.</p>
+                            </div>
+                        ) : (
+                            <div className="divide-y divide-gray-100">
+                                {notifications.map((notification) => (
+                                    <button
+                                        key={notification.id}
+                                        onClick={() => navigate(notification.link)}
                                     className={`w-full text-left p-4 sm:p-6 hover:bg-gray-50 transition-colors flex items-start gap-4 ${
                                         !notification.isRead ? 'bg-[#F7F8FA]' : ''
                                     }`}
@@ -188,6 +197,7 @@ export default function NotificationsInbox({ navigate }: { navigate: (path: stri
                                 </button>
                             ))}
                         </div>
+                        )}
                     </div>
                 </main>
             </div>

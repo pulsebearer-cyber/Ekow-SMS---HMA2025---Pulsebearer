@@ -60,7 +60,7 @@ export default function SupportDashboard({ navigate }: { navigate: (path: string
                     </button>
                     <div className="relative group hidden sm:block">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant w-5 h-5" />
-                        <input className="pl-10 pr-4 py-2 bg-surface-container-high rounded-full border-none focus:outline-none focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search support articles..." type="text" />
+                        <input className="pl-10 pr-4 py-2 bg-surface-container-high rounded-full border-none focus:outline-none focus:ring-2 focus:ring-primary w-64 transition-all" defaultValue="Kofi" placeholder="Search support articles..." type="text" />
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -85,7 +85,7 @@ export default function SupportDashboard({ navigate }: { navigate: (path: string
                         <h2 className="text-3xl md:text-4xl font-bold text-on-primary mb-6">How can we help you today?</h2>
                         <div className="relative flex items-center">
                             <Search className="absolute left-5 text-primary w-6 h-6" />
-                            <input className="w-full py-4 pl-14 pr-6 bg-surface-container-lowest rounded-xl shadow-xl text-on-surface text-base focus:outline-none focus:ring-4 focus:ring-primary-container border-none" placeholder="Type your question or a keyword (e.g., 'fee receipt')" type="text" />
+                            <input className="w-full py-4 pl-14 pr-6 bg-surface-container-lowest rounded-xl shadow-xl text-on-surface text-base focus:outline-none focus:ring-4 focus:ring-primary-container border-none" placeholder="Type your question or a keyword (e.g., 'fee receipt')" type="text"  defaultValue="Type your question or a keyword (e.g., 'fee receipt')" />
                         </div>
                         <div className="mt-4 flex flex-wrap justify-center gap-2">
                             <span className="text-on-primary/60 text-sm">Popular:</span>

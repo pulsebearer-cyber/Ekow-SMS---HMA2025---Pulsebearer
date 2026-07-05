@@ -3,7 +3,7 @@ import { useMockData } from '../store/MockDataContext';
 import { 
     LayoutDashboard, Users, BookOpen, FileText, Bell, 
     LogOut, Menu, FileX, BookMarked, MessageSquare, User,
-    CheckSquare, ChevronLeft, Plus, Edit2, Trash2, CheckCircle, Clock
+    CheckSquare, ChevronLeft, Plus, Edit2, Trash2, CheckCircle, Clock, FolderOpen
 } from 'lucide-react';
 
 export default function TeacherHomeworkList({ navigate }: { navigate: (path: string) => void }) {
@@ -201,8 +201,14 @@ export default function TeacherHomeworkList({ navigate }: { navigate: (path: str
                                     ))}
                                     {homeworkList.length === 0 && (
                                         <tr>
-                                            <td colSpan={5} className="py-8 px-5 text-center text-gray-500 font-semibold">
-                                                No homework assignments found. Click "Post New Homework" to create one.
+                                            <td colSpan={5} className="p-0">
+                                                <div className="p-12 text-center text-gray-500 flex flex-col items-center justify-center bg-white border-t border-gray-100 shadow-sm w-full">
+                                                    <div className="w-16 h-16 bg-[#DCE6F1] rounded-full flex items-center justify-center mb-4 text-[#1F3864]">
+                                                        <FolderOpen className="w-8 h-8" />
+                                                    </div>
+                                                    <h2 className="text-xl font-bold text-gray-900 mb-2">No homework found</h2>
+                                                    <p className="text-gray-500 mb-6">Click "Post New Homework" to create one.</p>
+                                                </div>
                                             </td>
                                         </tr>
                                     )}

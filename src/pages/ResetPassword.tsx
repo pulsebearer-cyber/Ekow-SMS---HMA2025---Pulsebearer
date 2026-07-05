@@ -4,7 +4,7 @@ import { GraduationCap, Key, Lock, KeyRound, Eye, EyeOff, ArrowRight, ArrowLeft 
 export default function ResetPassword({ navigate }: { navigate: (path: string) => void }) {
     const [show1, setShow1] = useState(false);
     const [show2, setShow2] = useState(false);
-    const [val, setVal] = useState('');
+    const [val, setVal] = useState('NewPassword123!');
     const [loading, setLoading] = useState(false);
     
     let strength = 0;
@@ -48,7 +48,7 @@ export default function ResetPassword({ navigate }: { navigate: (path: string) =
                             <label className="text-xs font-bold text-on-surface-variant uppercase block">RESET CODE / OTP</label>
                             <div className="relative">
                                 <Key className="absolute left-3 top-1/2 -translate-y-1/2 text-outline w-5 h-5" />
-                                <input className="block w-full pl-10 pr-3 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary" placeholder="e.g. 123456" required type="text" />
+                                <input className="block w-full pl-10 pr-3 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary" placeholder="e.g. 123456" required type="text" defaultValue="123456" />
                             </div>
                         </div>
                         <div className="space-y-2">
@@ -65,7 +65,7 @@ export default function ResetPassword({ navigate }: { navigate: (path: string) =
                             <label className="text-xs font-bold text-on-surface-variant uppercase block">CONFIRM NEW PASSWORD</label>
                             <div className="relative">
                                 <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 text-outline w-5 h-5" />
-                                <input className="block w-full pl-10 pr-10 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Repeat your password" required type={show2 ? "text" : "password"} />
+                                <input className="block w-full pl-10 pr-10 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Repeat your password" required type={show2 ? "text" : "password"} defaultValue="NewPassword123!" />
                                 <button type="button" onClick={()=>setShow2(!show2)} className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary">
                                     {show2 ? <EyeOff className="w-5 h-5"/> : <Eye className="w-5 h-5"/>}
                                 </button>

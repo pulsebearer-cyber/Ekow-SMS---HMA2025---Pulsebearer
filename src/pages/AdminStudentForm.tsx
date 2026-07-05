@@ -99,7 +99,7 @@ export default function AdminStudentForm({ navigate }: { navigate: (path: string
 
                 {/* Dashboard Content */}
                 <main className="flex-1 p-4 md:p-8 max-w-4xl mx-auto w-full space-y-6">
-                    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <form onSubmit={(e) => { e.preventDefault(); navigate('admin_students'); }} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
                         
                         <div className="p-6 md:p-8 space-y-8">
                             {/* Student Status */}
@@ -138,18 +138,18 @@ export default function AdminStudentForm({ navigate }: { navigate: (path: string
                                             type="text" 
                                             placeholder="e.g. Kwame Osei" 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                        />
+                                         defaultValue="Kwame Osei" />
                                     </div>
                                     <div className="space-y-2">
                                         <label className="block text-sm font-bold text-[#1F3864]">Date of Birth</label>
                                         <input 
-                                            type="date" 
+                                            type="date" required 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                        />
+                                         defaultValue="2024-01-01" />
                                     </div>
                                     <div className="space-y-2 md:col-span-2">
                                         <label className="block text-sm font-bold text-[#1F3864]">Class Assignment</label>
-                                        <select 
+                                        <select required 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] bg-white transition-colors cursor-pointer"
                                         >
                                             <option value="" disabled selected>Select a class...</option>
@@ -178,7 +178,7 @@ export default function AdminStudentForm({ navigate }: { navigate: (path: string
                                             type="text" 
                                             placeholder="e.g. Mr. & Mrs. Osei" 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                        />
+                                         defaultValue="Mr. & Mrs. Osei" />
                                     </div>
                                     <div className="space-y-2">
                                         <label className="block text-sm font-bold text-[#1F3864] flex items-center gap-2">
@@ -189,7 +189,7 @@ export default function AdminStudentForm({ navigate }: { navigate: (path: string
                                             type="tel" 
                                             placeholder="e.g. 024 123 4567" 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                        />
+                                         defaultValue="024 123 4567" />
                                     </div>
                                     <div className="space-y-2">
                                         <label className="block text-sm font-bold text-[#1F3864] flex items-center gap-2">
@@ -200,7 +200,7 @@ export default function AdminStudentForm({ navigate }: { navigate: (path: string
                                             type="email" 
                                             placeholder="e.g. guardian@example.com" 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] font-semibold text-[#1F3864] transition-colors"
-                                        />
+                                         defaultValue="sample@school.edu.gh" />
                                     </div>
                                     <div className="space-y-2 md:col-span-2">
                                         <label className="block text-sm font-bold text-[#1F3864] flex items-center gap-2">
@@ -211,7 +211,7 @@ export default function AdminStudentForm({ navigate }: { navigate: (path: string
                                             rows={3}
                                             placeholder="e.g. House No. 123, Accra" 
                                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] text-[#1F3864] font-semibold transition-colors resize-y"
-                                        ></textarea>
+                                         defaultValue="This is a detailed sample description or note for demonstration purposes."></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -226,12 +226,12 @@ export default function AdminStudentForm({ navigate }: { navigate: (path: string
                             >
                                 Cancel
                             </button>
-                            <button onClick={() => navigate('empty_state')} className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
+                            <button type="submit" className="px-6 py-2.5 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm flex items-center justify-center gap-2 w-full sm:w-auto">
                                 <Save className="w-5 h-5" />
                                 Save Student Record
                             </button>
                         </div>
-                    </div>
+                    </form>
                 </main>
             </div>
             

@@ -151,7 +151,8 @@ export default function TeacherAttendanceMarking({ navigate }: { navigate: (path
                 </header>
 
                 {/* Dashboard Content */}
-                <main className="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full space-y-6">
+                <main className="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full">
+                    <form onSubmit={(e) => { e.preventDefault(); navigate('teacher_attendance_history'); }} className="space-y-6">
                     {/* Header Info */}
                     <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
@@ -191,7 +192,7 @@ export default function TeacherAttendanceMarking({ navigate }: { navigate: (path
                             <input
                                 type="text"
                                 className="block w-full pl-10 pr-3 py-2 border border-gray-200 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:border-[#1F3864] focus:ring-1 focus:ring-[#1F3864] sm:text-sm font-semibold transition-colors"
-                                placeholder="Search by name or roll number..."
+                                defaultValue="Kofi" placeholder="Search by name or roll number..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
@@ -283,11 +284,13 @@ export default function TeacherAttendanceMarking({ navigate }: { navigate: (path
 
                     {/* Submit Button */}
                     <div className="flex justify-end pt-4">
-                        <button onClick={() => navigate('teacher_attendance_history')} className="px-6 py-3 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm w-full sm:w-auto">
+                        <button type="submit" className="px-6 py-3 bg-[#1F3864] text-white font-bold rounded-lg hover:bg-[#162a4d] transition-colors shadow-sm w-full sm:w-auto">
                             Submit Attendance
                         </button>
                     </div>
 
+                
+                    </form>
                 </main>
             </div>
             

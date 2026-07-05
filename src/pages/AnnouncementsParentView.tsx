@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useMockData } from '../store/MockDataContext';
 import { 
     LayoutDashboard, Users, BookOpen, FileText, Bell, 
-    LogOut, Menu, FileX, BookMarked, MessageSquare, User
+    LogOut, Menu, FileX, BookMarked, MessageSquare, User, FolderOpen
 } from 'lucide-react';
 
 export default function AnnouncementsParentView({ navigate }: { navigate: (path: string) => void }) {
@@ -135,9 +135,18 @@ export default function AnnouncementsParentView({ navigate }: { navigate: (path:
                     </div>
 
                     <div className="space-y-4">
-                        {announcements.map((item) => (
-                            <div key={item.id} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition-shadow">
-                                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
+                        {announcements.length === 0 ? (
+                            <div className="p-12 text-center text-gray-500 flex flex-col items-center justify-center bg-white rounded-xl border border-gray-200 shadow-sm">
+                                <div className="w-16 h-16 bg-[#DCE6F1] rounded-full flex items-center justify-center mb-4 text-[#1F3864]">
+                                    <FolderOpen className="w-8 h-8" />
+                                </div>
+                                <h2 className="text-xl font-bold text-gray-900 mb-2">No announcements</h2>
+                                <p className="text-gray-500 mb-6">There are currently no announcements to display.</p>
+                            </div>
+                        ) : (
+                            announcements.map((item) => (
+                                <div key={item.id} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition-shadow">
+                                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 rounded-full bg-[#DCE6F1] flex items-center justify-center text-[#1F3864]">
                                             <Bell className="w-5 h-5" />
@@ -163,7 +172,8 @@ export default function AnnouncementsParentView({ navigate }: { navigate: (path:
                                     </button>
                                 </div>
                             </div>
-                        ))}
+                            ))
+                        )}
                     </div>
                 </main>
             </div>
